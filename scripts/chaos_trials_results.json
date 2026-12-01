@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "num_trials": 5,
+    "cooldown_seconds": 30,
+    "timestamp": "2026-11-23T15:19:18.045037+00:00",
+    "last_updated": "2026-11-23T17:41:58.815396+00:00"
+  },
+  "scenario_1_flash_crowd": [
+    {
+      "trial": 1,
+      "static_fa": 0,
+      "iso_fa": 0,
+      "sentinel_fa": 0,
+      "bursts_suppressed": 0
+    },
+    {
+      "trial": 2,
+      "static_fa": 0,
+      "iso_fa": 0,
+      "sentinel_fa": 0,
+      "bursts_suppressed": 0
+    },
+    {
+      "trial": 3,
+      "static_fa": 0,
+      "iso_fa": 0,
+      "sentinel_fa": 0,
+      "bursts_suppressed": 0
+    },
+    {
+      "trial": 4,
+      "static_fa": 0,
+      "iso_fa": 0,
+      "sentinel_fa": 0,
+      "bursts_suppressed": 0
+    },
+    {
+      "trial": 5,
+      "static_fa": 0,
+      "iso_fa": 0,
+      "sentinel_fa": 0,
+      "bursts_suppressed": 0
+    }
+  ],
+  "scenario_2_memory_leak": [
+    {
+      "trial": 1,
+      "t_det_sentinel": 28.6,
+      "t_det_iso": 28.6,
+      "t_breach_static": 56.5,
+      "lead_time_sentinel": 27.9,
+      "lead_time_iso": 27.9,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 2,
+      "t_det_sentinel": 30.8,
+      "t_det_iso": 15.6,
+      "t_breach_static": 58.8,
+      "lead_time_sentinel": 28.0,
+      "lead_time_iso": 43.2,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 3,
+      "t_det_sentinel": 28.2,
+      "t_det_iso": 12.9,
+      "t_breach_static": 58.7,
+      "lead_time_sentinel": 30.5,
+      "lead_time_iso": 45.8,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 4,
+      "t_det_sentinel": 28.1,
+      "t_det_iso": 12.9,
+      "t_breach_static": 58.5,
+      "lead_time_sentinel": 30.4,
+      "lead_time_iso": 45.6,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 5,
+      "t_det_sentinel": 28.2,
+      "t_det_iso": 12.9,
+      "t_breach_static": 58.7,
+      "lead_time_sentinel": 30.5,
+      "lead_time_iso": 45.8,
+      "lead_time_static": 0.0
+    }
+  ],
+  "scenario_3_gateway_timeout": [
+    {
+      "trial": 1,
+      "t_det_sentinel": 8.3,
+      "t_det_static": 24.7,
+      "t_det_iso": 8.3,
+      "lead_time_sentinel": 16.4,
+      "lead_time_iso": 16.4,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 2,
+      "t_det_sentinel": 2.0,
+      "t_det_static": 2.0,
+      "t_det_iso": null,
+      "lead_time_sentinel": 0.0,
+      "lead_time_iso": 0.0,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 3,
+      "t_det_sentinel": 2.0,
+      "t_det_static": 2.0,
+      "t_det_iso": 27.4,
+      "lead_time_sentinel": 0.0,
+      "lead_time_iso": 0.0,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 4,
+      "t_det_sentinel": 2.0,
+      "t_det_static": 2.0,
+      "t_det_iso": null,
+      "lead_time_sentinel": 0.0,
+      "lead_time_iso": 0.0,
+      "lead_time_static": 0.0
+    },
+    {
+      "trial": 5,
+      "t_det_sentinel": 2.0,
+      "t_det_static": 2.0,
+      "t_det_iso": 25.5,
+      "lead_time_sentinel": 0.0,
+      "lead_time_iso": 0.0,
+      "lead_time_static": 0.0
+    }
+  ]
+}

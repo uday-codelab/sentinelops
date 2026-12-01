@@ -1,4 +1,4 @@
-﻿// SentinelOps Frontend Application Logic - Executive SRE Edition
+// SentinelOps Frontend Application Logic - Executive SRE Edition
 
 let metricsChart = null;
 let currentMetricView = 'cpu'; // 'cpu', 'mem', 'load'
@@ -153,6 +153,27 @@ async function fetchStatus() {
             }
             if (latEl && info.latency_ms !== undefined) latEl.textContent = `${info.latency_ms.toFixed(0)} ms`;
             if (errEl && info.error_rate !== undefined) errEl.textContent = `${(info.error_rate * 100).toFixed(1)}%`;
+
+            // Dynamically highlight active fault button on service card
+            const cardEl = document.getElementById(`card-${svc}`);
+            if (cardEl) {
+                const faultBtns = cardEl.querySelectorAll('.btn-mini-fault');
+                const activeMode = info.fault_mode || 'normal';
+                faultBtns.forEach(btn => {
+                    const onclickAttr = btn.getAttribute('onclick') || '';
+                    if (activeMode !== 'normal' && onclickAttr.includes(`'${activeMode}'`)) {
+                        if (activeMode === 'cascade_failure' || activeMode === 'gateway_timeout') {
+                            btn.classList.add('active-fault-danger');
+                            btn.classList.remove('active-fault');
+                        } else {
+                            btn.classList.add('active-fault');
+                            btn.classList.remove('active-fault-danger');
+                        }
+                    } else {
+                        btn.classList.remove('active-fault', 'active-fault-danger');
+                    }
+                });
+            }
         }
 
         // 2. Update 3-Way Strategy Comparison Matrix Table

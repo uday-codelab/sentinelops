@@ -1,4 +1,4 @@
-﻿/* SentinelOps Executive SRE Dashboard Theme - GitHub Dark Palette */
+/* SentinelOps Executive SRE Dashboard Theme - GitHub Dark Palette */
 :root {
     --bg-canvas: #0d1117;
     --bg-surface: #161b22;
@@ -632,6 +632,20 @@ body {
 .btn-fault-alert:hover {
     border-color: var(--color-red-text);
     color: var(--color-red-text);
+}
+
+.btn-mini-fault.active-fault {
+    border-color: #d29922 !important;
+    color: #d29922 !important;
+    background: rgba(210, 153, 34, 0.15) !important;
+    box-shadow: 0 0 8px rgba(210, 153, 34, 0.25);
+}
+
+.btn-mini-fault.active-fault-danger {
+    border-color: #f85149 !important;
+    color: #f85149 !important;
+    background: rgba(248, 81, 73, 0.15) !important;
+    box-shadow: 0 0 8px rgba(248, 81, 73, 0.25);
 }
 
 /* 7. Telemetry & Anomaly Split View */

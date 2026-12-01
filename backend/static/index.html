@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -11,7 +11,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="/static/style.css?v=2">
+    <link rel="stylesheet" href="/static/style.css?v=3">
 </head>
 
 <body>
@@ -298,7 +298,7 @@
                 </div>
                 <div class="card-fault-actions">
                     <button onclick="injectFault('order_service', 'high_latency')" class="btn-mini-fault">Latency</button>
-                    <button onclick="injectFault('order_service', 'memory_leak')" class="btn-mini-fault" style="border-color: #d29922; color: #d29922;">Mem Leak</button>
+                    <button onclick="injectFault('order_service', 'memory_leak')" class="btn-mini-fault">Mem Leak</button>
                     <button onclick="injectFault('order_service', 'cascade_failure')" class="btn-mini-fault btn-fault-alert">Cascade</button>
                 </div>
             </div>
@@ -386,7 +386,7 @@
     <!-- Notification Toast -->
     <div id="toast" class="toast"></div>
 
-    <script src="/static/app.js?v=2"></script>
+    <script src="/static/app.js?v=3"></script>
 </body>
 
 </html>
