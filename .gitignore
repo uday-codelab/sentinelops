@@ -38,3 +38,8 @@ htmlcov/
 
 # Local databases / backups (Docker handles persistence in named volumes)
 *.bak
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/

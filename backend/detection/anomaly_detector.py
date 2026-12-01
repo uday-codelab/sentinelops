@@ -1,8 +1,9 @@
-﻿import logging
+import logging
 import json
 from backend.models.sentinel_core import sentinel_hybrid_engine
 from backend.detection.alert_manager import alert_manager
 from backend.database import insert_anomaly_event
+from backend.ops_engine import ops_engine
 
 logger = logging.getLogger("sentinelops.detection")
 
@@ -53,6 +54,12 @@ def evaluate_metrics_for_anomalies(records: list[dict]):
 
         # Determine if any model triggered an alert
         has_any_alert = sentinel_alert or iso_alert or static_alert
+
+        # Closed-loop auto-heal and proactive webhook alerting
+        try:
+            ops_engine.process_evaluation_event(svc, eval_res)
+        except Exception as e:
+            logger.error(f"OpsEngine event processing error for {svc}: {e}")
 
         if has_any_alert:
             # Determine primary model attribution

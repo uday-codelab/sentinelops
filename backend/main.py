@@ -1,6 +1,9 @@
-﻿from fastapi import FastAPI, Query, HTTPException
+from fastapi import FastAPI, Query, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from typing import Optional
 from contextlib import asynccontextmanager
 import logging
 import os
@@ -14,6 +17,7 @@ from backend.scheduler import start_metrics_scheduler
 from backend.models.isolation_forest import anomaly_detector_model
 from backend.models.sentinel_core import sentinel_hybrid_engine
 from backend.detection.anomaly_detector import evaluate_metrics_for_anomalies
+from backend.ops_engine import ops_engine
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("sentinelops.backend")
@@ -115,6 +119,15 @@ app = FastAPI(
     title="SentinelOps - Intelligent AIOps Platform",
     version="2.0.0",
     lifespan=lifespan
+)
+
+# Enable CORS for local frontend dev servers
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://localhost:3000", "*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Mount static files
@@ -228,7 +241,8 @@ def get_system_status():
         "sentinel_matrix": sentinel_matrix,
         "precursor_active": precursor_active,
         "active_precursor": active_precursor_info,
-        "burst_suppressed_active": burst_suppressed_active
+        "burst_suppressed_active": burst_suppressed_active,
+        "auto_heal_active": ops_engine.auto_heal_enabled
     }
 
 @app.post("/api/fault/{service_name}/{mode}")
@@ -370,7 +384,9 @@ def scenario_reset():
     for s in SERVICES_LIST:
         try:
             inject_service_fault(s, "normal")
-            # Clear hybrid engine history with clean baseline tick
+            # Clear hybrid engine rolling history to purge residual leak points
+            sentinel_hybrid_engine.history[s].clear()
+            # Re-seed baseline tick
             evaluate_metrics_for_anomalies([{
                 "time": now,
                 "service_name": s,
@@ -422,3 +438,32 @@ def train_model():
     """Trigger manual retraining of Isolation Forest baseline"""
     anomaly_detector_model.train_baseline()
     return {"status": "success", "message": "Isolation Forest model retrained successfully"}
+
+# -----------------------------------------------------------------
+# Closed-Loop Auto-Heal & Webhook Automation Endpoints
+# -----------------------------------------------------------------
+
+class OpsConfigRequest(BaseModel):
+    auto_heal_enabled: Optional[bool] = None
+    auto_heal_ttb_threshold: Optional[int] = None
+    webhook_enabled: Optional[bool] = None
+    webhook_url: Optional[str] = None
+
+class WebhookTestRequest(BaseModel):
+    webhook_url: Optional[str] = None
+
+@app.get("/api/ops/config")
+def get_ops_config():
+    """Fetch current closed-loop remediation & webhook configuration"""
+    return ops_engine.get_config()
+
+@app.post("/api/ops/config")
+def update_ops_config(config: OpsConfigRequest):
+    """Update closed-loop remediation policy or webhook targets at runtime"""
+    update_data = {k: v for k, v in config.model_dump().items() if v is not None}
+    return ops_engine.update_config(update_data)
+
+@app.post("/api/ops/webhook/test")
+def test_webhook(req: WebhookTestRequest):
+    """Send an immediate test alert to verify Discord or Slack webhook delivery"""
+    return ops_engine.test_webhook(req.webhook_url)
